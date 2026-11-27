@@ -378,7 +378,9 @@ void Receta_UI::control(LDLCCED <Receta>& lista, UI_Ingredientes& sub)
                 std::cout << "Seleccione una acción valida (V, N, M, B, I, O, G, C, R)" << std::endl;
             }
         }while(op != 'N' && op != 'M' && op != 'T' && op != 'I' && op != 'R' && op != 'G' && op != 'C' && op != 'V' && op != 'O');
-
+        
+        system("cls");
+        
         switch(op){
             case 'V':{
                 verLista(lista);
