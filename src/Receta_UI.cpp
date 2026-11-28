@@ -402,6 +402,7 @@ void Receta_UI::control(LDLCCED <Receta>& lista, UI_Ingredientes& sub)
                 std::string solicitud;
                 std::cout << "Ingrese el nombre de la receta" << std::endl;
                 std::getline(std::cin, solicitud);
+                system("cls");
                 LDLCCED<Receta>::Position pos = buscarReceta(lista, solicitud);
                 verReceta(lista, sub, pos);
                 break;
@@ -415,10 +416,12 @@ void Receta_UI::control(LDLCCED <Receta>& lista, UI_Ingredientes& sub)
             }
             case 'G':{
                 guardar(lista);
+                std::cout << "Archivo guardado correctamente" << std::endl;
                 break;
             }
             case 'C':{
                 cargar(lista);
+                std::cout << "Archivo cargado correctamente" << std::endl;
                 break;
             }
             case 'O':{
@@ -427,6 +430,8 @@ void Receta_UI::control(LDLCCED <Receta>& lista, UI_Ingredientes& sub)
             }
             case 'P':{
                 imprimir(lista);
+                std::cout << "Operación completada correctamente" << std::endl;
+                std::cout << "Tu archivo se encuentra en la carpeta del programa" << std::endl;
                 break;
             }
             default:{

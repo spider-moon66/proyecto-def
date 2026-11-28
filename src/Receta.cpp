@@ -3,10 +3,11 @@
 #include <fstream>
 #include <stdexcept>
 #include <iostream>
+#include <iomanip>
 
 std::string Receta::toString()
 {
-    return "Receta: " + nombreReceta + "\n" + "Descripción: " + descripcion + "\n" + ingredientesData.toString() + instrucciones.toString();
+    return '[' + nombreReceta + ']' + "\n\n" + "Descripción: " + descripcion + "\n" + ingredientesData.toString() + "\n\n" + instrucciones.toString() + '\n';
 }
 
 Receta::Receta(): 
