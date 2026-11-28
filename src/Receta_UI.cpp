@@ -361,6 +361,10 @@ void Receta_UI::mostrarOpciones()
             << "[M]odificar receta" << std::endl
             << "Mos[t]rar receta" << std::endl
             << "[I]r al menu de ingredientes" << std::endl
+            << "[C]argar  de disco" << std::endl
+            << "[G]uardar en disco" << std::endl
+            << "[O]rdenar por" << std::endl
+            << "Im[p]rimir" << std::endl
             << "[R]egresar" << std::endl;
 }
 
@@ -374,10 +378,10 @@ void Receta_UI::control(LDLCCED <Receta>& lista, UI_Ingredientes& sub)
             std::cin >> op;
             limpiarBuffer();
             op = toupper(op);
-            if(op != 'N' && op != 'M' && op != 'T' && op != 'I' && op != 'R' && op != 'G' && op != 'C' && op != 'V' && op != 'O'){
+            if(op != 'N' && op != 'M' && op != 'T' && op != 'I' && op != 'R' && op != 'G' && op != 'C' && op != 'V' && op != 'O' && op != 'P'){
                 std::cout << "Seleccione una acción valida (V, N, M, B, I, O, G, C, R)" << std::endl;
             }
-        }while(op != 'N' && op != 'M' && op != 'T' && op != 'I' && op != 'R' && op != 'G' && op != 'C' && op != 'V' && op != 'O');
+        }while(op != 'N' && op != 'M' && op != 'T' && op != 'I' && op != 'R' && op != 'G' && op != 'C' && op != 'V' && op != 'O' && op != 'P');
         
         system("cls");
         
@@ -418,7 +422,14 @@ void Receta_UI::control(LDLCCED <Receta>& lista, UI_Ingredientes& sub)
                 break;
             }
             case 'O':{
-                //ordenarReceta(lista);
+                ordenarPor(lista);
+                break;
+            }
+            case 'P':{
+                imprimir(lista);
+                break;
+            }
+            default:{
                 break;
             } 
         }
@@ -455,6 +466,53 @@ void Receta_UI::cargar(LDLCCED <Receta>& lista)
     std::stringstream myStr(str);
 
     lista.deserialize(myStr, '@');
+
+    archivo.close();
+}
+
+void Receta_UI::ordenarPor(LDLCCED <Receta>& l){
+    char op;
+
+    std::cout << "¿De acuerdo a qué criterio desea ordenar las recetas?" << std::endl;
+    std::cout << "[N]ombre" << std::endl;
+    std::cin >> op;
+    limpiarBuffer();
+
+    op = std::toupper(op);
+    switch(op){
+        case 'N':
+        {
+            auto cmp = [](const Receta& a, const Receta& b){
+                return a.getNombre() < b.getNombre();
+            };
+            
+
+            l.quickSort(cmp);
+
+            break;
+        }
+
+        default:
+        {
+            break;
+        }
+    }
+}
+
+void Receta_UI::imprimir(LDLCCED <Receta>& l){
+    std::string name;
+    std::ofstream archivo;
+
+    std::cout << "Ingrese el nombre del archivo: ";
+    std::getline(std::cin, name);
+
+    archivo.open(name, std::ios::out);
+
+    if(archivo.fail()){
+        throw std::runtime_error("No se pudo abrir el archivo");
+    }
+
+    archivo << l.toString();
 
     archivo.close();
 }

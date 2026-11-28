@@ -94,6 +94,17 @@ class LDLCCED{
 
         void serialize(std::ofstream&, const char& = '#');
         void deserialize(std::stringstream&, const char& = '#');
+
+        void swap(T *a, T *b);
+
+        //Reutilizo la propuesta que utilicé para la lista estatica con arreglos
+        void quickSort();
+        void quickSortRecursive(Node* high, Node* low);
+        Node* quickSortPartition(Node* high, Node* low);
+
+        void quickSort(std::function<bool(const T&, const T&)>cmp);
+        void quickSortRecursive(Node* high, Node* low, std::function<bool(const T&, const T&)>cmp);
+        Node* quickSortPartition(Node* high, Node* low, std::function<bool(const T&, const T&)>cmp);
 };
 
 //Node
@@ -538,6 +549,88 @@ void LDLCCED<T>::deserialize(std::stringstream& str, const char& delim){
         i++;
     }
 
+}
+
+template<class T>
+void LDLCCED<T>::swap(T *a, T *b){
+    T temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+template <class T>
+void LDLCCED<T>::quickSort(){
+    if(isEmpty()){return;}
+    quickSort(header->getNextNode(), header->getPrevNode());
+}
+
+template<class T>
+void LDLCCED<T>::quickSortRecursive(Node* high, Node* low){
+    if(low != high && high != header && low != header){
+        Node* piv_node = quickSortPartition(high, low);
+        quickSortRecursive(piv_node->getPrevNode(), low);
+        quickSortRecursive(high, piv_node->getNextNode());
+    }
+}
+
+template<class T>
+typename LDLCCED<T>::Node* LDLCCED<T>::quickSortPartition(Node* high, Node* low){
+    Node* piv_value(high);
+    Node* aux1(low);
+    Node* aux2(low);
+
+    while(aux2 != high){
+        if(aux2->getData() <= piv_value->getData()){
+            swap(aux1->getDataPtr(), aux2->getDataPtr());
+            aux1 = aux1->getNextNode();
+        }
+
+        aux2 = aux2->getNextNode();
+    }
+
+    swap(aux1->getDataPtr(), high->getDataPtr());
+
+    return aux1;
+}
+
+template <class T>
+void LDLCCED<T>::quickSort(std::function<bool(const T&, const T&)>cmp){
+    if(isEmpty()){return;}
+    quickSortRecursive(header->getPrevNode(), header->getNextNode(), cmp);
+}
+
+template<class T>
+void LDLCCED<T>::quickSortRecursive(Node* high, Node* low, std::function<bool(const T&, const T&)>cmp){
+    if(low == high || low == header || high == header){return;}
+    
+    Node* piv_node = quickSortPartition(high, low, cmp);
+
+    if(piv_node != low){
+        quickSortRecursive(piv_node->getPrevNode(), low, cmp);
+    }
+    
+    if(piv_node != high){
+        quickSortRecursive(high, piv_node->getNextNode(), cmp);
+    }
+}
+
+template<class T>
+typename LDLCCED<T>::Node* LDLCCED<T>::quickSortPartition(Node* high, Node* low, std::function<bool(const T&, const T&)>cmp){
+    Node* piv_value(high);
+    Node* aux1(low);
+    Node* aux2(low);
+
+    while(aux2 != high){
+        if(cmp(aux2->getData(), piv_value->getData())){
+            swap(aux1->getDataPtr(), aux2->getDataPtr());
+            aux1 = aux1->getNextNode();
+        }
+        aux2 = aux2->getNextNode();
+    }
+
+    swap(aux1->getDataPtr(), high->getDataPtr());
+
+    return aux1;
 }
 
 
