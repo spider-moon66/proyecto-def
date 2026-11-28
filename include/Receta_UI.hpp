@@ -2,7 +2,6 @@
 #define __RECETA_UI_H__
 
 #include "LDLCCED.hpp"
-#include "Lista.hpp"
 #include "LDSL.hpp"
 #include "Receta.hpp"
 #include "Ingrediente.hpp"
