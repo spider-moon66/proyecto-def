@@ -383,11 +383,11 @@ void Lista<T>::deserialize(std::stringstream& str, const char& delim){
 
 template<class T>
 Lista<T>& Lista<T>::operator=(const Lista<T>& other){
-    if(this != &other){
-        copyAll(other);
-
-    }
     
+    if(this != &other){
+        this->anular();
+        copyAll(other);
+    }
     return *this;
 }
 

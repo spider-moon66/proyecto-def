@@ -638,6 +638,7 @@ typename LDLCCED<T>::Node* LDLCCED<T>::quickSortPartition(Node* high, Node* low,
 template<class T>
 LDLCCED<T>& LDLCCED<T>::operator=(const LDLCCED<T>& other){
     if(this != &other){
+        this->anular();
         copyAll(other);
     }
     return *this;
