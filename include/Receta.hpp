@@ -63,6 +63,7 @@ class Receta{
         bool operator<(const Receta&) const;
         bool operator<=(const Receta&) const;
         bool operator>=(const Receta&) const;
+        Receta& operator=(const Receta&);
         //Serializar/Deserializar
         void serialize(std::ofstream&, const char& delim = '*');
         void deserialize(std::stringstream& str, const char& delim = '*');

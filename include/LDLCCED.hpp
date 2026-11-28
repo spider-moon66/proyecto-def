@@ -105,6 +105,8 @@ class LDLCCED{
         void quickSort(std::function<bool(const T&, const T&)>cmp);
         void quickSortRecursive(Node* high, Node* low, std::function<bool(const T&, const T&)>cmp);
         Node* quickSortPartition(Node* high, Node* low, std::function<bool(const T&, const T&)>cmp);
+
+        LDLCCED<T>& operator=(const LDLCCED<T>&);
 };
 
 //Node
@@ -631,6 +633,14 @@ typename LDLCCED<T>::Node* LDLCCED<T>::quickSortPartition(Node* high, Node* low,
     swap(aux1->getDataPtr(), high->getDataPtr());
 
     return aux1;
+}
+
+template<class T>
+LDLCCED<T>& LDLCCED<T>::operator=(const LDLCCED<T>& other){
+    if(this != &other){
+        copyAll(other);
+    }
+    return *this;
 }
 
 

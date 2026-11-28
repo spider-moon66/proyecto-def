@@ -72,6 +72,8 @@ class Lista{
 
         void serialize(std::ofstream&, const char& = '|');
         void deserialize(std::stringstream& str, const char& = '|');
+
+        Lista& operator=(const Lista<T>&);
 };
 
 //Implementación de Node
@@ -377,6 +379,16 @@ void Lista<T>::deserialize(std::stringstream& str, const char& delim){
         ultimo = (ultimo == nullptr) ? anchor : ultimo->getNext();
     }
 
+}
+
+template<class T>
+Lista<T>& Lista<T>::operator=(const Lista<T>& other){
+    if(this != &other){
+        copyAll(other);
+
+    }
+    
+    return *this;
 }
 
 #endif // __LDSL_H__

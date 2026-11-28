@@ -188,3 +188,14 @@ bool Receta::Instruccion::operator<(const Instruccion& a) const{
 bool Receta::Instruccion::operator<=(const Instruccion& a) const{
     return this->getNum() <= a.getNum();
 }
+
+Receta& Receta::operator=(const Receta& other){
+    if(this != &other){
+        this->nombreReceta = other.nombreReceta;
+        this->descripcion = other.descripcion;
+        this->instrucciones = other.instrucciones;
+        this->ingredientesData = other.ingredientesData;
+        this->contadorINS = other.contadorINS;
+    }
+    return *this;
+}
