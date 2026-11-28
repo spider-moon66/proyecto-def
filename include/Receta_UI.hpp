@@ -27,6 +27,8 @@ class Receta_UI{
     void control(LDLCCED <Receta>&, UI_Ingredientes&);
     void guardar(LDLCCED <Receta>&);
     void cargar(LDLCCED <Receta>&);
+    void ordenarPor(LDLCCED <Receta>&);
+    void imprimir(LDLCCED <Receta>&);
 };
 
 #endif // __RECETA_UI_H__

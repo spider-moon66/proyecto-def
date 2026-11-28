@@ -360,7 +360,13 @@ void Receta_UI::mostrarOpciones()
             << "[N]ueva receta" << std::endl
             << "[M]odificar receta" << std::endl
             << "Mos[t]rar receta" << std::endl
+            << "[B]orrar receta" << std::endl
             << "[I]r al menu de ingredientes" << std::endl
+            << "[C]argar  de disco" << std::endl
+            << "[G]uardar en disco" << std::endl
+            << "[O]rdenar por" << std::endl
+            << "Im[p]rimir" << std::endl
+            << "V[a]ciar recetario" << std::endl
             << "[R]egresar" << std::endl;
 }
 
@@ -374,10 +380,10 @@ void Receta_UI::control(LDLCCED <Receta>& lista, UI_Ingredientes& sub)
             std::cin >> op;
             limpiarBuffer();
             op = toupper(op);
-            if(op != 'N' && op != 'M' && op != 'T' && op != 'I' && op != 'R' && op != 'G' && op != 'C' && op != 'V' && op != 'O'){
+            if(op != 'N' && op != 'M' && op != 'T' && op != 'B' && op != 'I' && op != 'R' && op != 'G' && op != 'C' && op != 'V' && op != 'O' && op != 'P' && op != 'A'){
                 std::cout << "Seleccione una acción valida (V, N, M, B, I, O, G, C, R)" << std::endl;
             }
-        }while(op != 'N' && op != 'M' && op != 'T' && op != 'I' && op != 'R' && op != 'G' && op != 'C' && op != 'V' && op != 'O');
+        }while(op != 'N' && op != 'M' && op != 'T' && op != 'B' && op != 'I' && op != 'R' && op != 'G' && op != 'C' && op != 'V' && op != 'O' && op != 'P' && op != 'A');
         
         system("cls");
         
@@ -398,8 +404,13 @@ void Receta_UI::control(LDLCCED <Receta>& lista, UI_Ingredientes& sub)
                 std::string solicitud;
                 std::cout << "Ingrese el nombre de la receta" << std::endl;
                 std::getline(std::cin, solicitud);
+                system("cls");
                 LDLCCED<Receta>::Position pos = buscarReceta(lista, solicitud);
                 verReceta(lista, sub, pos);
+                break;
+            }
+            case 'B':{
+                borrarReceta(lista);
                 break;
             }
             case 'I':{
@@ -411,14 +422,34 @@ void Receta_UI::control(LDLCCED <Receta>& lista, UI_Ingredientes& sub)
             }
             case 'G':{
                 guardar(lista);
+                std::cout << "Archivo guardado correctamente" << std::endl;
                 break;
             }
             case 'C':{
                 cargar(lista);
+                std::cout << "Archivo cargado correctamente" << std::endl;
                 break;
             }
             case 'O':{
-                //ordenarReceta(lista);
+                ordenarPor(lista);
+                break;
+            }
+            case 'A':{
+                short int op;
+                std::cout << "Esta seguro, todas las recetas seran eliminadas y no habra forma de recuperarlas si no las guardó" << std::endl;
+                std::cout << "1. Si \n0. NO" << std::endl;
+                std::cin >> op;
+                limpiarBuffer();
+                if(op == 1){lista.anular();}
+                break;
+            }
+            case 'P':{
+                imprimir(lista);
+                std::cout << "Operación completada correctamente" << std::endl;
+                std::cout << "Tu archivo se encuentra en la carpeta del programa" << std::endl;
+                break;
+            }
+            default:{
                 break;
             } 
         }
@@ -429,7 +460,15 @@ void Receta_UI::guardar(LDLCCED <Receta>& lista)
 {
     std::ofstream archivo;
 
-    archivo.open("PDS.txt", std::ios::out);
+    std::string name;
+
+    std::cout << "Escriba el nombre del archivo a guardar" << std::endl;
+    std::cout << "(Sugerencia: categoria de recetas, tipo de recetas, etc.)" << std::endl;
+
+    std::getline(std::cin, name);
+
+    archivo.open(name + ".pds", std::ios::out);
+    
 
     if(archivo.fail()){
         throw std::runtime_error("No se pudo abrir el archivo");
@@ -443,8 +482,13 @@ void Receta_UI::cargar(LDLCCED <Receta>& lista)
 {
     std::ifstream archivo;
     std::string str;
+    std::string name;
 
-    archivo.open("PDS.txt", std::ios::in);
+    std::cout << "Escriba el nombre del archivo a cargar" << std::endl;
+
+    std::getline(std::cin, name);
+
+    archivo.open(name + ".pds", std::ios::in);
 
     if(archivo.fail()){
         throw std::runtime_error("No se pudo abrir el archivo");
@@ -455,6 +499,53 @@ void Receta_UI::cargar(LDLCCED <Receta>& lista)
     std::stringstream myStr(str);
 
     lista.deserialize(myStr, '@');
+
+    archivo.close();
+}
+
+void Receta_UI::ordenarPor(LDLCCED <Receta>& l){
+    char op;
+
+    std::cout << "¿De acuerdo a qué criterio desea ordenar las recetas?" << std::endl;
+    std::cout << "[N]ombre" << std::endl;
+    std::cin >> op;
+    limpiarBuffer();
+
+    op = std::toupper(op);
+    switch(op){
+        case 'N':
+        {
+            auto cmp = [](const Receta& a, const Receta& b){
+                return a.getNombre() < b.getNombre();
+            };
+            
+
+            l.quickSort(cmp);
+
+            break;
+        }
+
+        default:
+        {
+            break;
+        }
+    }
+}
+
+void Receta_UI::imprimir(LDLCCED <Receta>& l){
+    std::string name;
+    std::ofstream archivo;
+
+    std::cout << "Ingrese el nombre del archivo: ";
+    std::getline(std::cin, name);
+
+    archivo.open(name, std::ios::out);
+
+    if(archivo.fail()){
+        throw std::runtime_error("No se pudo abrir el archivo");
+    }
+
+    archivo << l.toString();
 
     archivo.close();
 }
